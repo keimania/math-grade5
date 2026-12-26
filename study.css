@@ -1,0 +1,151 @@
+/* Shared tablet controls, notebook and printable guide */
+:root{--jade:#126457;--moss:#e8f4ee;--slate:#233d50;--mist:#f3f7f6;--rule:#ceded9;--coral:#974319}
+.fieldWrap{max-width:100%;min-width:0}
+.inputKeys{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}
+.inputKeys button,.standalone .inputKeys button{min-height:44px;padding:9px 15px;font-size:15px;font-weight:bold;color:#165e54;border:1px solid #c4dbd5;border-radius:10px;background:#edf6f3;cursor:pointer}
+[hidden]{display:none!important}
+.booklink,.dashboard .help,.advancedLinks a,.gradeTools button,.standalone button,.studyBar a,.gradePage,.lessonLink,.answerTail summary,.prior summary,.mySolution>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:15px;font-weight:700;text-decoration:none;line-height:1.45}
+.booklink{gap:7px;color:var(--jade);border-radius:10px;background:#eaf4f0;padding:6px 12px;white-space:nowrap}
+.booklink b,.noteTabs b{display:inline-grid;place-items:center;border-radius:100px;min-width:24px;min-height:24px;padding:0 6px;background:#126457;color:white;font-size:13px}
+.dashboard,.studyBar,.person,.gradeTools,.answerRow,.answerTail,.advancedLinks,.bookHead,.noteTabs,.filters,.caption,.resolved{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dashboard{margin:-6px 0 18px;gap:18px}
+.person{gap:9px;font-size:14px;color:#475f69;font-weight:700}
+.person select,.standalone select,.standalone button,.gradePage,.gradeTools button{padding:9px 14px;font-size:16px;font-weight:bold;min-height:44px;line-height:1.35;border-radius:10px;border:1px solid var(--rule);color:var(--slate);background:white}
+.dashboard .help,.studyBar a{margin-left:auto;color:var(--jade)}
+.advancedLinks{gap:14px;margin-top:8px;justify-content:space-between}
+.advancedLinks a{color:#6a4a26;font-size:14px;min-height:40px}
+.advancedLinks+details{margin-top:0}
+.advancedLinks a:hover,.lessonLink:hover,.dashboard .help:hover{text-decoration:underline}
+.studyBar{max-width:885px;margin:16px auto -10px;padding:0 4px;font-size:14px;color:#405866;font-weight:600}
+.studyBar .scopeProgress{margin-left:10px}
+.bridge,.transfer{color:var(--jade);font-size:.92em;font-weight:bold;margin:0 0 .7em}
+.transfer{margin-top:1em}
+.deepLink span,.deepTag,.sheet[data-type=deep] .kicker{color:#934814}
+form.answerForm{margin:12px 0 6px;font-weight:400;line-height:1.55;font-size:16px;min-width:0}
+.answerRow{align-items:flex-end;gap:10px 14px}
+.entry{display:flex;flex-direction:column;gap:5px;min-width:126px;max-width:100%;padding:0;border:0;background:none;border-radius:0}
+.entryName,.measure{font-size:14px;color:#40606b;font-weight:bold}
+.answerBox{display:flex;gap:7px;align-items:center;max-width:100%;min-width:0}
+.answerBox input,.answerBox select,textarea.reasoning,textarea.memo{box-sizing:border-box;font:inherit;font-size:17px;letter-spacing:normal;background:white;color:#132d41;border:1.5px solid #91afa9;line-height:1.5;min-height:46px;border-radius:9px;padding:9px 11px;min-width:0;max-width:100%}
+.answerBox input{width:158px}
+.answerBox select{width:auto;max-width:100%;font-size:16px}
+.wide .answerBox input{width:263px}
+.answerBox .measure{white-space:nowrap}
+.answerRow [aria-invalid=true]{border:2px solid #ac451a;background:#fff8ef}
+.answerRow :focus-visible,.person select:focus-visible,.standalone :focus-visible{outline:3px solid #e6a650;outline-offset:3px}
+textarea.reasoning,textarea.memo{display:block;width:100%;margin-bottom:12px;resize:vertical;min-height:78px}
+textarea.memo{font-size:16px;margin:14px 0 0;min-height:65px;background:#f8faf9;border-color:#c4d6d0}
+.essayNote,.pageSummary{font-size:14px;color:#4b6570}
+.gradeTools{gap:6px}
+.gradeTools button.grade,.standalone #printNote,.noteTabs button[aria-pressed=true],button.gradePage{background:var(--jade);color:white;border-color:var(--jade);cursor:pointer}
+.gradeTools button{min-height:46px;cursor:pointer}
+button:disabled,.gradeTools button.grade:disabled,.standalone #printNote:disabled{background:#ecf2f0;color:#466164;cursor:default;border-color:#ceded9}
+.gradeFeedback:not(:empty),#storageWarn{border-radius:9px;padding:10px 14px;margin:10px 0 0;font-size:15px;font-weight:700}
+.gradeFeedback.right,.resolved{color:#0d6053;background:#e5f4eb}
+.gradeFeedback.incorrect,#storageWarn{color:#873614;background:#fff0df}
+.gradeFeedback.notice{background:#edf2fa;color:#294579}
+.answerTail{gap:0 18px}
+.answerTail summary,.prior summary{color:#36665e;cursor:pointer}
+.answerTail summary:after,.prior summary:after{content:'＋';padding-left:6px}
+.answerTail details[open] summary:after,.prior[open] summary:after{content:'−'}
+.answerTail details[open]{flex-basis:100%}
+.answerTail a{color:var(--jade);text-underline-offset:3px}
+.explanation,.prior p{padding:14px 18px;background:#f1f6f4;border-radius:10px;line-height:1.8}
+.explanation strong{color:var(--jade)}
+.explanation .rubric{color:#8d3e18;font-size:.94em;margin:.6em 0 0}
+.prior p{margin:0 0 8px;overflow-wrap:anywhere}
+.work .gradePage{margin-right:12px}
+@media screen{
+.work .txt>.line,.work .txt>.solink,.work .hd small{display:none}
+.work .item{border-bottom:1px solid #dee8e4;padding-bottom:12px;margin:22px 0 18px}
+.work .txt{font-size:1.04em}
+.work .sheet{padding-top:35px}
+.work .sheet[data-type=challenge]{border-top:4px solid #c98944}
+.inlineTry{margin-left:1.9em;padding-bottom:4px;border-bottom:1px solid #d9e3e1}
+.work .switch a{font-size:15px}
+}
+.standalone{background:#f4f7f5;color:#183543;font:17px/1.72 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;margin:0;letter-spacing:-.02em}
+.standalone *{box-sizing:border-box}
+.standalone header{background:white;border-bottom:1px solid #e0e9e6}
+.standalone main,.standalone nav{max-width:940px;margin:auto;padding:0 24px}
+.standalone nav{display:flex;align-items:center;gap:22px;height:72px}
+.standalone nav a,.standalone a,.standalone summary{color:var(--jade);font-weight:bold;text-underline-offset:4px}
+.standalone nav a{font-size:15px;text-decoration:none;display:flex;min-height:44px;align-items:center}
+.standalone nav .logo{margin-right:auto;display:flex;align-items:center;gap:10px;color:#133946;font-size:21px}
+.standalone h1{font-size:1.85em;line-height:1.4;letter-spacing:-.05em;margin:0 0 .3em}
+.standalone h2{font-size:1.2em;margin:0}
+.standalone p{margin:0}
+.bookHead{justify-content:space-between;margin:34px 0 24px}
+.bookHead p,.noteBottom{color:#526875;font-size:16px}
+.noteFilters{background:white;border:1px solid var(--rule);border-radius:17px;padding:16px}
+.noteTabs button{gap:8px;cursor:pointer}
+.noteTabs button[aria-pressed=true] b{color:var(--jade);background:white}
+.filters{padding-top:14px}
+#notice{font-weight:700;color:var(--jade);padding:18px 5px;font-size:16px}
+.reviewCard,.empty,.resolved,.readme{padding:26px 32px;background:white;border-radius:16px;border:1px solid #dbe6e2;margin:0 0 18px}
+.resolved{background:#e5f4eb;padding:16px 24px;justify-content:space-between}
+.caption{justify-content:space-between;margin-bottom:14px}
+.caption h2{color:var(--jade);font-size:16px}
+.caption a{font-size:14px}
+.standalone .ratio{display:inline-flex;align-items:center;vertical-align:middle;gap:.12em;font:1.15em/1 Cambria,serif;white-space:nowrap;margin:0 2px}
+.standalone .frac{display:inline-flex;flex-direction:column;font-size:.82em;text-align:center;line-height:1.1}
+.standalone .frac span:first-child{border-bottom:1px solid}
+.standalone .frac span{padding:1px 3px}
+.noteBottom{margin:26px 0 40px}
+.standalone .scratch{display:none}
+.standalone .readme{margin:26px 0;padding:36px 44px}
+.readme h2{margin:1.2em 0 .4em;color:var(--jade)}
+.readme p,.readme li{margin:.45em 0}
+.readme ul{padding-left:1.4em}
+@media screen and (max-width:900px){
+.studyBar{padding:0 16px;margin:10px auto}
+.work .sheet{padding:26px 28px}
+}
+@media screen and (max-width:650px){
+.dashboard{gap:8px}
+.dashboard .person span,.studyBar .person span{display:none}
+.dashboard .booklink,.booklink,.person select,.dashboard .help{font-size:14px;padding:6px 8px}
+.studyBar{gap:8px;font-size:13px}.studyBar .scopeProgress{margin:0}
+.studyBar a{font-size:13px}
+header nav[aria-label="교재 이동"]{justify-content:space-between;gap:0 7px}
+nav[aria-label="교재 이동"] a{font-size:13px}
+nav[aria-label="교재 이동"] .booklink{padding:3px 5px;gap:3px}
+.booklink b{font-size:12px;min-width:19px;min-height:20px;padding:0 4px}
+.work .sheet{padding:22px 15px}.work .item{grid-template-columns:1.6em minmax(0,1fr)}
+.inlineTry{margin-left:0}
+.entry{max-width:100%;min-width:96px}
+.entry:not(.wide) input{width:132px}
+.wide .answerBox input{width:205px}
+.answerBox select{font-size:16px}
+.standalone main,.standalone nav{padding-inline:14px}
+.standalone nav{gap:12px;height:64px}
+.standalone nav a{font-size:13px}
+.standalone nav .logo{font-size:16px;gap:4px}
+.standalone nav svg{width:26px}
+.reviewCard,.empty,.resolved,.standalone .readme{padding:20px 16px}
+.noteFilters{padding:12px}
+.noteTabs,.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.noteTabs button,.filters button,.filters select{font-size:15px;padding:7px 6px;min-width:0}
+}
+@media screen and (max-width:414px){
+nav[aria-label="교재 이동"] a{font-size:12px;letter-spacing:-.055em}
+nav[aria-label="교재 이동"]{padding-inline:7px}
+}
+@page standaloneSheet{size:A4;margin:15mm 17mm}
+@media print{
+body.standalone{page:standaloneSheet}
+.screen,.advancedLinks,.standalone header,.standalone .person,.standalone .bookHead p{display:none!important}
+.bridge,.transfer{font-size:10.8pt;line-height:1.5;margin-block:1.8mm}
+.concept .sheet[data-type=deep]{font-size:11.8pt;line-height:1.55}
+.concept .contents .deepLink{font-size:.94em}
+.concept .sheet[data-type=intro] .contents a{padding-block:1.2mm}
+.standalone{background:white;font-size:12pt}
+.standalone main{padding:0}
+.standalone .readme{padding:0;margin:0;border:0;font-size:11pt;line-height:1.55}
+.standalone .readme h2{margin:.8em 0 .25em}
+.standalone .bookHead{margin:0}
+.standalone .reviewCard{break-inside:avoid;margin:0 0 5mm;padding:5mm;border:1px solid #bccdc8}
+.standalone .scratch{display:block}
+.standalone .scratch div{height:10mm;border-bottom:1px solid #b5c9c6}
+#notice{padding:2mm 0 4mm}
+}
