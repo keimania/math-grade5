@@ -257,16 +257,30 @@ document.querySelector('#print').addEventListener('click',()=>window.print());
 const head=document.querySelector('header');
 new ResizeObserver(()=>document.documentElement.style.setProperty('--nav-height',(head.offsetHeight+16)+'px')).observe(head);
 const storeKey='grade5-last-v1';
-let writing=false;
+let writing=false,leaving=false;
+document.addEventListener('pointerdown',e=>{leaving=!!e.target.closest('header a')},{capture:true,passive:true});
+document.addEventListener('pointercancel',()=>leaving=false);
+window.addEventListener('pagehide',()=>leaving=true);
+window.addEventListener('pageshow',()=>{leaving=false});
+document.addEventListener('keydown',()=>leaving=false);
+
+function resumeTitle(current){
+  const h=current.querySelector('h2').cloneNode(true);
+  for(const f of h.querySelectorAll('.ratio'))f.replaceWith(f.getAttribute('aria-label'));
+  const level=h.querySelector('.level');if(level)level.prepend(' · ');
+  return h.textContent.replace(/\s+/g,' ');
+}
 function remember(){
- if(writing)return;writing=true;
- requestAnimationFrame(()=>{
+ clearTimeout(writing);
+ writing=setTimeout(()=>{
   writing=false;
-  const current=blocks.find(p=>!p.hidden&&p.getBoundingClientRect().bottom>head.offsetHeight+25);
+  if(leaving||document.visibilityState==='hidden')return;
+  const minY=head.offsetHeight+Math.min(155,innerHeight*.18);
+  const current=blocks.find(p=>!p.hidden&&p.getBoundingClientRect().bottom>minY);
   if(!current||!current.dataset.u||current.dataset.u==='0')return;
   const path=location.pathname.split('/').pop()+'?unit='+current.dataset.u+'#'+current.id;
-  try{localStorage.setItem(storeKey,JSON.stringify([path,document.body.dataset.term+'학기 '+current.dataset.u+'단원 · '+current.querySelector('h2').innerText.replace(/\s+/g,' ')]))}catch{}
- })
+  try{localStorage.setItem(storeKey,JSON.stringify([path,document.body.dataset.term+'학기 '+current.dataset.u+'단원 · '+resumeTitle(current)]))}catch{}
+ },160)
 }
 window.addEventListener('scroll',remember,{passive:true});
 window.addEventListener('pageshow',remember);
