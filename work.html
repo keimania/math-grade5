@@ -1,0 +1,275 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>연습 문제집 · 5학년 1학기 수학</title><style>:root{--ink:#152b3a;--green:#00675e;--muted:#435d6e;--rust:#98421e;--edge:#cbd9da;--pale:#f1f7f5;--dark:#203f54}
+*{box-sizing:border-box}
+html{scroll-padding-top:142px}
+body{margin:0;background:#eef3f2;color:var(--ink);font:17px/1.78 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#99bab4}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #c65e25;outline-offset:4px}
+header{position:sticky;top:0;background:white;border-bottom:1px solid #c9d7d9;z-index:4}
+nav,.opts{max-width:1000px;margin:auto;display:flex;gap:18px;align-items:center;padding:10px 20px;flex-wrap:wrap}
+nav a{color:var(--muted);font-size:15px;text-decoration:none;font-weight:700}
+nav a.current{color:var(--green);text-decoration:underline;text-decoration-thickness:2px}
+nav a.brand{color:var(--ink);font-size:18px;margin-right:auto}
+.opts{gap:10px;padding-top:0;font-size:14px}
+button,select,.pdf{display:inline-block;text-decoration:none;max-width:100%;font:inherit;font-weight:600;padding:7px 12px;border:1px solid #acbdc0;color:var(--ink);border-radius:6px;background:#fff;cursor:pointer;line-height:1.6}
+button{color:white;background:var(--green);border-color:var(--green)}
+button:hover{background:#004e48}
+.opts output{color:var(--muted);margin-right:auto}
+[hidden]{display:none!important}
+main{max-width:885px;margin:28px auto 65px}
+.sheet,article{margin:0 auto 28px;padding:50px 62px;background:white;box-shadow:0 3px 16px #3149580d;border:1px solid #dce5e4}
+h1,h2,h3,p{margin:0}
+h1{font-size:2.05em;line-height:1.35;margin-bottom:.65em;letter-spacing:-.05em}
+h2{font-size:1.62em;line-height:1.35;margin-bottom:.75em;letter-spacing:-.045em}
+h3{font-size:1.19em;line-height:1.45;margin:1.12em 0 .45em;color:#122f40}
+p{margin:0 0 .59em}
+strong,.answerhead{color:var(--green);font-weight:700}
+.kicker,.try,.foot,.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:bold;color:var(--green);font-size:.9em;line-height:1.45;margin:0 0 1.05em}
+.kicker a,.foot a{font-weight:500;color:var(--muted)}
+.try{color:var(--rust);margin:1.15em 0 .55em;font-size:1.04em}
+.try a{font-size:.87em}
+.problem,.answer{position:relative;padding-left:1.95em}
+.mark{position:absolute;top:0;left:0;color:var(--rust);font-weight:700}
+.answer .mark{color:var(--green)}
+.caption2,.note{font-size:.88em;color:var(--muted);line-height:1.65}
+.refs{font-size:.96em}
+.lead{font-size:1.1em}
+.eq{text-align:center;font-weight:700;font-size:1.12em;color:#193d54;line-height:1.65;margin:.42em 0;white-space:pre-wrap}
+.ratio{display:inline-flex;vertical-align:middle;align-items:center;white-space:nowrap;line-height:1;gap:.1em;margin:0 .09em .12em;font-family:"Cambria Math","Times New Roman",serif;font-size:1.09em;font-weight:400}
+.frac{display:inline-flex;flex-direction:column;text-align:center;line-height:1.06;font-size:.82em}
+.frac span{padding:0 .12em}
+.frac span:first-child{border-bottom:1.35px solid currentColor;padding-bottom:.07em}
+.frac span+span{padding-top:.07em}
+table{width:100%;border-collapse:collapse;font-size:.91em;text-align:center;margin:.7em 0 .84em;line-height:1.5}
+th,td{border:1px solid var(--edge);padding:.47em .57em}
+th{background:var(--dark);color:white}
+tr:nth-child(2n+3){background:var(--pale)}
+th[scope=row]{color:var(--dark);background:var(--pale)}
+table.read td,table.read th{text-align:left}
+table.read td:first-child{white-space:nowrap}
+table.read a{font-weight:700}
+table.toc td:nth-last-child(-n+2){white-space:nowrap}
+img{display:block;margin:10px auto;width:94%;max-width:680px;height:auto}
+.foot{margin:2.1em 0 0;color:var(--muted);font-size:.8em;font-weight:500}
+.footerlink{margin-left:auto}
+.hd{padding-bottom:10px;border-bottom:1px solid var(--edge)}
+.hd small{font-size:.92em;color:var(--muted);font-weight:500}
+.level{color:var(--rust);font-size:.8em;white-space:nowrap;margin-left:.7em}
+.item{display:grid;grid-template-columns:2.6em auto;align-items:baseline;gap:.45em;margin:1.5em 0;break-inside:avoid}
+.no{color:var(--green);font-weight:700;letter-spacing:0;font-size:.91em}
+.txt{min-width:0}
+.ans{display:block;color:var(--green);font-weight:700;line-height:1.65;margin-bottom:.35em}
+.check{font-size:.93em;color:var(--rust);margin:.5em 0 0}
+.line{display:block;height:2em;border-bottom:1px solid #b7c9cc}
+.work .solink{display:block;font-size:.76em;float:right}
+.solink{font-weight:500;margin-left:1em}
+.work .item{margin:1.6em 0}
+.solutions .item{padding-bottom:1.05em;border-bottom:1px solid #dae4e3}
+.switch{display:flex;gap:.9em;justify-content:flex-end;flex-wrap:wrap;font-size:.88em}
+.landing h1{margin:.55em 0 .35em}
+.landing{max-width:940px}
+.landing .sub{color:var(--green);font-size:.94em;font-weight:bold}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin:2em 0}
+.books div{padding:1em;background:#f1f7f6;border-top:3px solid var(--green)}
+.books div:nth-child(2){background:#fff5e9;border-color:var(--rust)}
+.books div:nth-child(3){background:#f0f5f8;border-color:#31546b}
+.books a{font-weight:700}
+.books p{font-size:.87em;margin:.55em 0}
+.books span{font-size:.83em;display:flex;gap:1em;flex-wrap:wrap}
+.landing td a{font-size:.95em}
+@media screen and (max-width:750px){
+body{font-size:16px}
+main{margin-top:10px}
+nav,.opts{padding:9px 12px;gap:8px 13px}
+nav a{font-size:14px}
+nav a.brand{font-size:15px}
+.opts{padding-top:0;gap:6px;font-size:13px}
+.opts select{max-width:52vw}
+.opts output{display:none}
+button,select,.pdf{padding:6px 8px}
+.sheet,article{padding:26px 18px;border:none;margin-bottom:14px}
+h1{font-size:1.62em}h2{font-size:1.38em}
+h3{font-size:1.12em}
+table{font-size:.86em}
+td,th{padding:6px 4px}
+table.read td:first-child,table.toc td:nth-last-child(-n+2){white-space:normal}
+table.toc td:nth-child(2),table.toc th:nth-child(2){display:none}
+.kicker,.hd{font-size:.83em}
+.eq{font-size:1.01em;white-space:normal}
+img{width:100%}
+.item{grid-template-columns:2.15em auto}
+.books{grid-template-columns:1fr}
+.landing table{font-size:.84em}
+.landing td:first-child{width:41%}
+.landing tr>:nth-child(2){display:none}
+}
+@page{size:A4;margin:15mm 17mm 14mm}
+@media print{
+html,body{background:white;margin:0;scroll-padding:0}
+body{font-size:12pt;line-height:1.64;letter-spacing:-.025em;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header,.screen,.solink,.switch{display:none!important}
+a{color:inherit;text-decoration:none}
+main,.landing{max-width:none;margin:0}
+.sheet,article{margin:0;padding:0;border:0;box-shadow:none}
+.sheet{position:relative;break-after:page;min-height:265mm;padding-bottom:10mm}
+.sheet:last-child,.sheet.last{break-after:auto}
+.foot{position:absolute;bottom:0;left:0;right:0;margin:0;font-size:9pt}
+h1{font-size:20pt}
+h2{font-size:18pt;margin-bottom:4mm}
+h3{font-size:14pt;margin:4mm 0 1.4mm}
+p{margin-bottom:2.1mm}
+.kicker,.hd{margin-bottom:4mm}
+.try{margin:4mm 0 2mm}
+.eq{margin:2mm 0}
+table{margin:3mm 0}
+table th{background:#e4efef;color:#183849}
+img{width:153mm;max-height:36mm;object-fit:contain;margin:2.3mm auto}
+.concept .sheet{font-size:12pt;line-height:1.69}
+.concept .answerhead{margin:3mm 0 1mm}
+.concept .answer{margin:0 0 1.6mm}
+.concept .sheet[data-type=answers]{line-height:1.6}
+.concept .sheet#A6{font-size:11.5pt}
+.concept .sheet#Guide{font-size:11.5pt}
+.concept .sheet#Start table{font-size:10.5pt}
+.concept .sheet#Start td:first-child{white-space:normal}
+.concept .sheet#Start td{padding:3.4mm 1.8mm}
+.work .item,.solutions .item{margin:0}
+.work .items,.solutions .items{display:flex;flex-direction:column;justify-content:space-between}
+.work .items{min-height:214mm}
+.solutions .items{min-height:200mm}
+.work .line{height:10.5mm}
+.work .item{padding-top:2.6mm}
+.work .item .txt{line-height:1.67}
+.work .sheet[data-type=essay] .line{height:10.7mm}
+.solutions .item{padding:2.5mm 0}
+.solutions .sheet[data-type=basic]{font-size:11.5pt}
+.solutions .sheet[data-type=essay] .items{min-height:180mm}
+.solutions .sheet[data-type=essay] .item{padding:4mm 0}
+.solutions .ans{margin-bottom:1.3mm}
+.solutions .check{font-size:11pt}
+.landing .books{grid-template-columns:repeat(3,1fr)}
+.landing h1{margin-top:4mm}
+.landing .books div{padding:.7em}
+.landing span{display:none}
+}
+.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;margin:0}
+
+@media print{
+  .concept .sheet{font-size:11.6pt;line-height:1.55}
+  .concept .sheet p{margin-bottom:1.75mm}
+  .concept h3{font-size:13.5pt;margin:3.2mm 0 1.3mm}
+  .concept .sheet .eq{margin:1.5mm 0;font-size:1.085em}
+  .concept .sheet[data-type=answers]{line-height:1.49}
+  .concept .sheet#Start{font-size:12pt;line-height:1.63}
+  .concept .sheet#A6{font-size:11.4pt}
+  .concept table{margin:2.5mm 0}
+  .concept td,.concept th{padding:1.45mm 2mm}
+  .concept .sheet#P20,.concept .sheet#P25{font-size:11.4pt;line-height:1.51}
+  .work .item{padding-top:1.4mm}
+  .work .sheet[data-type=apply] .line{height:9.4mm}
+  .work .sheet[data-type=essay] .line{height:9.3mm}
+  .work #L30{font-size:11.5pt}
+  .work #L30 .line{height:8.5mm}
+  .work #L31 .line{height:8.4mm}
+  .work #L62 .line{height:8.6mm}
+  .solutions .sheet[data-type=basic] .item{padding:1.9mm 0;line-height:1.5}
+  .solutions .sheet[data-type=basic] .ans{line-height:1.42;margin-bottom:1mm}
+  .concept .sheet#Guide td:first-child{white-space:nowrap}
+}
+figure{margin:1em 0}svg{width:100%;display:block;overflow:visible}
+.hint{padding:.8em 1em;border-left:4px solid #cd683c;background:#fff5e8;margin-top:1.2em}
+.contents a{display:flex;justify-content:space-between;gap:1em;align-items:center;text-decoration:none;line-height:1.4;padding:.72em .4em;border-bottom:1px solid #d3e1df;font-weight:bold}
+.contents b{font-size:.87em;color:#546677;white-space:nowrap}
+.ref{display:inline-block;margin:0 .8em .35em 0}
+.switch{margin-top:1.4em}
+.switch a,.try a{background:#eef5f4;border-radius:9px;display:inline-flex;align-items:center;padding:8px 12px;min-height:44px;text-decoration:none;font-weight:bold}
+.kicker a{font-weight:bold}
+@media screen{
+nav a,button,select,.pdf{min-height:42px;display:inline-flex;align-items:center}nav{padding-block:5px}
+.sheet{border-radius:13px}
+.contents a:hover,.switch a:hover{background:#dff2ed}
+html{scroll-padding-top:var(--nav-height,150px)}
+.solink{padding:.35em .5em;font-size:.88em;color:#00675e;font-weight:bold}
+}
+@media screen and (max-width:600px){
+nav{gap:2px 10px;justify-content:space-between}nav a{font-size:13px}nav a.brand{font-size:14px;margin-right:0}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;padding:0 6px 7px;gap:4px}
+.opts select{width:100%;min-width:0;padding-inline:3px}
+button,.pdf{font-size:12px;padding:5px 6px}
+figure{overflow-x:auto;overflow-y:hidden;margin-inline:-5px;padding-block:4px}
+figure svg{min-width:355px}
+.sheet{padding-inline:15px}table{font-size:13px}
+td,th{padding:5px 3px}
+}
+@media print{
+main{width:175.8mm}
+.concept .sheet{font-size:12.15pt;line-height:1.64}
+.concept .sheet[data-type=starter]{font-size:11.7pt;line-height:1.56}
+.concept .sheet[data-type=answers]{font-size:11.45pt;line-height:1.5}
+figure{margin:2mm 0}
+.contents a{padding:1.6mm 1mm}
+.hint{padding:2.5mm 3mm;margin-top:3.8mm}
+.concept .sheet .eq{margin-block:2.3mm}
+.try a{min-height:0;padding:0;background:transparent}
+.concept .sheet.tight, .sheet.tight{font-size:11pt!important;line-height:1.46!important}
+.sheet.tight h3{margin-top:2.5mm}
+.sheet.tight td,.sheet.tight th{padding-block:1mm}
+.sheet.tight figure svg{max-height:34mm!important}
+.sheet.tight .line{height:7mm!important}
+.sheet.tight .item{padding-block:1mm!important}
+}
+</style></head><body class="work" data-term="1"><header><nav aria-label="교재 이동"><a class="brand" href="index.html#s1">⌂ 수학 5–1</a><a class="" href="concept.html">개념 예습서</a><a class="current" href="work.html">연습 문제집</a><a class="" href="solutions.html">정답과 해설</a></nav><div class="opts"><select id="unit" aria-label="단원 고르기"><option value="all">전체 단원</option><option value="1">1단원 자연수의 혼합 계산</option><option value="2">2단원 약수와 배수</option><option value="3">3단원 대응 관계</option><option value="4">4단원 약분과 통분</option><option value="5">5단원 분수의 덧셈과 뺄셈</option><option value="6">6단원 다각형의 둘레와 넓이</option></select>
+    <select id="type" aria-label="읽고 인쇄할 범위"><option value="all">모든 내용</option><option value="basic">기초</option><option value="apply">응용</option><option value="essay">서술형</option></select>
+    <output aria-live="polite"></output><a class="pdf" href="pdf/s1-work.pdf">전체 PDF</a><button id="print" type="button">선택 인쇄</button></div></header>
+    <main><h1 class="sr">연습 문제집 · 5학년 1학기 수학</h1><section class="sheet" id="L10" data-u="1" data-type="basic"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>1단원　자연수의 혼합 계산<span class="level">기초</span></h2><p class="note">답을 구하고, 계산이 필요한 곳에는 식도 써 보세요.</p><div class="items"><div id="U1N1" class="item"><div class="no">01</div><div class="txt">45 − 17 + 8을 계산하세요.<a class="solink" href="solutions.html#U1N1">해설 보기</a><span class="line"></span></div></div><div id="U1N2" class="item"><div class="no">02</div><div class="txt">45 − (17 + 8)을 계산하세요.<a class="solink" href="solutions.html#U1N2">해설 보기</a><span class="line"></span></div></div><div id="U1N3" class="item"><div class="no">03</div><div class="txt">48 ÷ 6 × 3을 계산하세요.<a class="solink" href="solutions.html#U1N3">해설 보기</a><span class="line"></span></div></div><div id="U1N4" class="item"><div class="no">04</div><div class="txt">48 ÷ (6 × 2)를 계산하세요.<a class="solink" href="solutions.html#U1N4">해설 보기</a><span class="line"></span></div></div><div id="U1N5" class="item"><div class="no">05</div><div class="txt">7 + 5 × 6을 계산하세요.<a class="solink" href="solutions.html#U1N5">해설 보기</a><span class="line"></span></div></div><div id="U1N6" class="item"><div class="no">06</div><div class="txt">60 − 36 ÷ 4를 계산하세요.<a class="solink" href="solutions.html#U1N6">해설 보기</a><span class="line"></span></div></div><div id="U1N7" class="item"><div class="no">07</div><div class="txt">(25 + 11) ÷ 6 + 4를 계산하세요.<a class="solink" href="solutions.html#U1N7">해설 보기</a><span class="line"></span></div></div><div id="U1N8" class="item"><div class="no">08</div><div class="txt">32 + 4 × 5 − 18 ÷ 3을 계산하세요.<a class="solink" href="solutions.html#U1N8">해설 보기</a><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=1">개념 다시 읽기</a><a href="solutions.html?unit=1&type=basic">기초 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>1쪽</span></div></section><section class="sheet" id="L11" data-u="1" data-type="apply"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>1단원　자연수의 혼합 계산<span class="level">응용</span></h2><p class="note">문제의 조건을 확인하고, 식과 답을 함께 쓰세요.</p><div class="items"><div id="U1N9" class="item"><div class="no">09</div><div class="txt">한 상자에 사과가 6개씩 들어 있어요. 5상자를 열어 상한 사과 2개를 빼고 남은 사과를 4명에게 똑같이 나눠 주었어요. 한 명이 받은 사과는 몇 개인가요?<a class="solink" href="solutions.html#U1N9">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U1N10" class="item"><div class="no">10</div><div class="txt">8 + 4 × 3 − 2에 괄호 한 쌍을 넣어 값이 34가 되게 하세요.<a class="solink" href="solutions.html#U1N10">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U1N11" class="item"><div class="no">11</div><div class="txt">54 − (12 + 6) ÷ 3 × 2와 (54 − 12 + 6) ÷ 3 × 2 중 어느 식의 값이 얼마나 더 큰가요?<a class="solink" href="solutions.html#U1N11">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U1N12" class="item"><div class="no">12</div><div class="txt">공책 3권과 500원짜리 지우개 2개를 사고 4,600원을 냈어요. 거스름돈이 없다면 공책 한 권은 얼마인가요? 공책의 값은 모두 같아요.<a class="solink" href="solutions.html#U1N12">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U1N13" class="item"><div class="no">13</div><div class="txt">72 ÷ (□ + 3) + 5 = 13이에요. □에 들어갈 자연수를 찾으세요.<a class="solink" href="solutions.html#U1N13">해설 보기</a><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=1">개념 다시 읽기</a><a href="solutions.html?unit=1&type=apply">응용 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>2쪽</span></div></section><section class="sheet" id="L12" data-u="1" data-type="essay"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>1단원　자연수의 혼합 계산<span class="level">서술형</span></h2><p class="note">생각한 순서와 이유가 드러나게 식과 문장으로 설명하세요.</p><div class="items"><div id="U1N14" class="item"><div class="no">14</div><div class="txt">민수는 36 ÷ 3 × 4에서 3 × 4를 먼저 계산해 답이 3이라고 했어요. 잘못된 까닭과 바른 계산을 쓰세요.<a class="solink" href="solutions.html#U1N14">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U1N15" class="item"><div class="no">15</div><div class="txt">성인 2명과 어린이 3명이 박물관에 가요. 입장료는 성인 한 명이 4,000원, 어린이 한 명이 2,000원이에요. 20,000원을 낼 때 거스름돈을 한 식으로 구하고 괄호의 뜻을 쓰세요.<a class="solink" href="solutions.html#U1N15">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U1N16" class="item"><div class="no">16</div><div class="txt">18 + 6 ÷ 3과 (18 + 6) ÷ 3에 어울리는 이야기를 각각 만들고 두 답을 비교하세요.<a class="solink" href="solutions.html#U1N16">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=1">개념 다시 읽기</a><a href="solutions.html?unit=1&type=essay">서술형 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>3쪽</span></div></section><section class="sheet" id="L20" data-u="2" data-type="basic"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>2단원　약수와 배수<span class="level">기초</span></h2><p class="note">답을 구하고, 계산이 필요한 곳에는 식도 써 보세요.</p><div class="items"><div id="U2N1" class="item"><div class="no">01</div><div class="txt">20의 약수를 모두 쓰세요.<a class="solink" href="solutions.html#U2N1">해설 보기</a><span class="line"></span></div></div><div id="U2N2" class="item"><div class="no">02</div><div class="txt">9의 배수를 작은 수부터 4개 쓰세요.<a class="solink" href="solutions.html#U2N2">해설 보기</a><span class="line"></span></div></div><div id="U2N3" class="item"><div class="no">03</div><div class="txt">3, 4, 6, 8 중 30의 약수를 모두 고르세요.<a class="solink" href="solutions.html#U2N3">해설 보기</a><span class="line"></span></div></div><div id="U2N4" class="item"><div class="no">04</div><div class="txt">6 × 7 = 42일 때 빈칸에 ‘약수’ 또는 ‘배수’를 쓰세요. 7은 42의 □이고 42는 6의 △예요.<a class="solink" href="solutions.html#U2N4">해설 보기</a><span class="line"></span></div></div><div id="U2N5" class="item"><div class="no">05</div><div class="txt">18과 24의 공약수를 모두 쓰세요.<a class="solink" href="solutions.html#U2N5">해설 보기</a><span class="line"></span></div></div><div id="U2N6" class="item"><div class="no">06</div><div class="txt">20과 30의 최대공약수를 구하세요.<a class="solink" href="solutions.html#U2N6">해설 보기</a><span class="line"></span></div></div><div id="U2N7" class="item"><div class="no">07</div><div class="txt">3과 8의 공배수를 작은 수부터 2개 쓰세요.<a class="solink" href="solutions.html#U2N7">해설 보기</a><span class="line"></span></div></div><div id="U2N8" class="item"><div class="no">08</div><div class="txt">12와 16의 최소공배수를 구하세요.<a class="solink" href="solutions.html#U2N8">해설 보기</a><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=2">개념 다시 읽기</a><a href="solutions.html?unit=2&type=basic">기초 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>4쪽</span></div></section><section class="sheet" id="L21" data-u="2" data-type="apply"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>2단원　약수와 배수<span class="level">응용</span></h2><p class="note">문제의 조건을 확인하고, 식과 답을 함께 쓰세요.</p><div class="items"><div id="U2N9" class="item"><div class="no">09</div><div class="txt">40보다 크고 80보다 작은 자연수 중 6과 9의 공배수를 모두 찾으세요.<a class="solink" href="solutions.html#U2N9">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U2N10" class="item"><div class="no">10</div><div class="txt">길이가 36&nbsp;cm, 48&nbsp;cm인 끈을 남김없이 모두 같은 길이로 자르려고 해요. 가능한 한 길게 자르면 한 조각은 몇 cm이고 모두 몇 조각인가요?<a class="solink" href="solutions.html#U2N10">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U2N11" class="item"><div class="no">11</div><div class="txt">오늘 수영과 독서 모임에 모두 갔어요. 수영은 6일마다, 독서 모임은 8일마다 가요. 오늘을 빼고 내일부터 50일 동안 두 모임에 모두 가는 날은 며칠인가요?<a class="solink" href="solutions.html#U2N11">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U2N12" class="item"><div class="no">12</div><div class="txt">30의 약수이면서 3의 배수인 자연수를 모두 쓰세요.<a class="solink" href="solutions.html#U2N12">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U2N13" class="item"><div class="no">13</div><div class="txt">어떤 자연수의 약수를 작은 순서로 쓰면 1, 2, □, 7, 14, 28이에요. □를 찾고 이 자연수를 쓰세요.<a class="solink" href="solutions.html#U2N13">해설 보기</a><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=2">개념 다시 읽기</a><a href="solutions.html?unit=2&type=apply">응용 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>5쪽</span></div></section><section class="sheet" id="L22" data-u="2" data-type="essay"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>2단원　약수와 배수<span class="level">서술형</span></h2><p class="note">생각한 순서와 이유가 드러나게 식과 문장으로 설명하세요.</p><div class="items"><div id="U2N14" class="item"><div class="no">14</div><div class="txt">빨간 구슬 24개, 파란 구슬 36개를 남김없이 똑같은 꾸러미로 만들어요. 꾸러미 수를 가장 많게 하려면 왜 최대공약수를 써야 할까요? 한 꾸러미에 들어가는 구슬 수도 색별로 구하세요.<a class="solink" href="solutions.html#U2N14">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U2N15" class="item"><div class="no">15</div><div class="txt">한 종은 10분마다, 다른 종은 15분마다 울려요. 오전 10시에 함께 울렸을 때 지수는 “다음에 함께 울리는 때는 150분 뒤야.”라고 했어요. 왜 틀렸는지 쓰고 바른 시각을 구하세요.<a class="solink" href="solutions.html#U2N15">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U2N16" class="item"><div class="no">16</div><div class="txt">“두 수의 최대공약수는 반드시 두 수보다 모두 작다.”라고 말할 수 있을까요? 8과 24로 판단하고 이유를 쓰세요.<a class="solink" href="solutions.html#U2N16">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=2">개념 다시 읽기</a><a href="solutions.html?unit=2&type=essay">서술형 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>6쪽</span></div></section><section class="sheet" id="L30" data-u="3" data-type="basic"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>3단원　대응 관계<span class="level">기초</span></h2><p class="note">두 양이 무엇인지 읽고, 기호가 가리키는 수나 관계를 찾으세요.</p><div class="items"><div id="U3N1" class="item"><div class="no">01</div><div class="txt">한 봉지에 귤이 4개씩 있어요. 6봉지에 든 귤은 모두 몇 개인가요?<a class="solink" href="solutions.html#U3N1">해설 보기</a><span class="line"></span></div></div><div id="U3N2" class="item"><div class="no">02</div><div class="txt">□와 △가 차례로 짝을 이뤄요. □가 1, 2, 3, 4일 때 △가 6, 12, 18, (  )이라면 빈칸을 채우세요. 같은 규칙이 이어져요.<a class="solink" href="solutions.html#U3N2">해설 보기</a><span class="line"></span></div></div><div id="U3N3" class="item"><div class="no">03</div><div class="txt">□ + 7 = △일 때 □가 13이면 △는 얼마인가요?<a class="solink" href="solutions.html#U3N3">해설 보기</a><span class="line"></span></div></div><div id="U3N4" class="item"><div class="no">04</div><div class="txt">□ × 3 = △일 때 △가 27이면 □는 얼마인가요?<a class="solink" href="solutions.html#U3N4">해설 보기</a><span class="line"></span></div></div><div id="U3N5" class="item"><div class="no">05</div><div class="txt">공책 한 권은 800원이에요. 권수 □와 전체 금액 △원 사이의 관계를 곱셈식으로 쓰세요.<a class="solink" href="solutions.html#U3N5">해설 보기</a><span class="line"></span></div></div><div id="U3N6" class="item"><div class="no">06</div><div class="txt">언니는 동생보다 세 살 많아요. 동생의 나이를 □살, 언니의 나이를 △살이라 할 때 덧셈식으로 쓰세요.<a class="solink" href="solutions.html#U3N6">해설 보기</a><span class="line"></span></div></div><div id="U3N7" class="item"><div class="no">07</div><div class="txt">전체 20쪽 중 □쪽을 읽고 △쪽이 남았어요. 뺄셈식으로 쓰세요.<a class="solink" href="solutions.html#U3N7">해설 보기</a><span class="line"></span></div></div><div id="U3N8" class="item"><div class="no">08</div><div class="txt">□가 2, 4, 6일 때 △가 각각 10, 20, 30이에요. □ × 5 = △와 □ + 8 = △ 중 세 쌍에 모두 맞는 식을 고르세요.<a class="solink" href="solutions.html#U3N8">해설 보기</a><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=3">개념 다시 읽기</a><a href="solutions.html?unit=3&type=basic">기초 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>7쪽</span></div></section><section class="sheet" id="L31" data-u="3" data-type="apply"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>3단원　대응 관계<span class="level">응용</span></h2><p class="note">문제의 조건을 확인하고, 식과 답을 함께 쓰세요.</p><div class="items"><div id="U3N9" class="item"><div class="no">09</div><div class="txt">긴 끈 한 줄을 겹치지 않고 매번 한 곳씩 잘라요. 자른 횟수가 □, 조각 수가 △예요. 식을 쓰고 15조각을 만들려면 몇 번 잘라야 하는지 구하세요.<a class="solink" href="solutions.html#U3N9">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U3N10" class="item"><div class="no">10</div><div class="txt">꽃 한 송이마다 잎 2장을 붙이고 꽃다발 전체에 장식용 잎 3장을 더 붙여요. 꽃이 □송이일 때 잎의 수 △를 식으로 나타내고 꽃 9송이에 필요한 잎 수를 구하세요.<a class="solink" href="solutions.html#U3N10">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U3N11" class="item"><div class="no">11</div><div class="txt">빈 통은 120&nbsp;g이고 구슬 한 개는 5&nbsp;g이에요. 구슬이 든 통의 무게가 195&nbsp;g이라면 안에 구슬은 몇 개 있나요?<a class="solink" href="solutions.html#U3N11">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U3N12" class="item"><div class="no">12</div><div class="txt">같은 가격의 입장권 2장, 4장, 6장의 값이 각각 3,000원, 6,000원, 9,000원이에요. 5장의 값과 12,000원으로 살 수 있는 장수를 구하세요.<a class="solink" href="solutions.html#U3N12">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U3N13" class="item"><div class="no">13</div><div class="txt">네 명씩 앉는 탁자 □개에 빈자리 없이 앉고, 따로 의자 2개에도 한 명씩 앉아요. 전체가 30명일 때 탁자 수를 구하세요.<a class="solink" href="solutions.html#U3N13">해설 보기</a><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=3">개념 다시 읽기</a><a href="solutions.html?unit=3&type=apply">응용 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>8쪽</span></div></section><section class="sheet" id="L32" data-u="3" data-type="essay"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>3단원　대응 관계<span class="level">서술형</span></h2><p class="note">생각한 순서와 이유가 드러나게 식과 문장으로 설명하세요.</p><div class="items"><div id="U3N14" class="item"><div class="no">14</div><div class="txt">□가 1, 2, 3, 4일 때 △는 각각 3, 5, 7, 9예요. 두 학생이 □ × 3 = △와 □ × 2 + 1 = △를 제시했어요. 모든 짝에 맞는 식을 찾고 다른 식이 틀린 이유를 쓰세요.<a class="solink" href="solutions.html#U3N14">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U3N15" class="item"><div class="no">15</div><div class="txt">길이가 같은 성냥개비로 정사각형을 가로 한 줄로 이어 만들어요. 이웃한 두 정사각형은 한 변을 함께 써요. 정사각형 □개에 필요한 성냥개비 △개의 관계를 식으로 쓰고 10개일 때를 설명하세요.<a class="solink" href="solutions.html#U3N15">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U3N16" class="item"><div class="no">16</div><div class="txt">스티커 □장을 5장씩 한 묶음으로 만들었더니 남는 것 없이 △묶음이 되었어요. 같은 관계를 나눗셈식과 곱셈식으로 쓰고 스티커 35장으로 두 식을 확인하세요.<a class="solink" href="solutions.html#U3N16">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=3">개념 다시 읽기</a><a href="solutions.html?unit=3&type=essay">서술형 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>9쪽</span></div></section><section class="sheet" id="L40" data-u="4" data-type="basic"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>4단원　약분과 통분<span class="level">기초</span></h2><p class="note">답을 구하고, 계산이 필요한 곳에는 식도 써 보세요.</p><div class="items"><div id="U4N1" class="item"><div class="no">01</div><div class="txt"><span class="ratio" role="math" aria-label="5분의 2"><span class="frac"><span>2</span><span>5</span></span></span>와 크기가 같고 분모가 20인 분수를 쓰세요.<a class="solink" href="solutions.html#U4N1">해설 보기</a><span class="line"></span></div></div><div id="U4N2" class="item"><div class="no">02</div><div class="txt"><span class="ratio" role="math" aria-label="7분의 3"><span class="frac"><span>3</span><span>7</span></span></span>과 크기가 같고 분자가 15인 분수를 쓰세요.<a class="solink" href="solutions.html#U4N2">해설 보기</a><span class="line"></span></div></div><div id="U4N3" class="item"><div class="no">03</div><div class="txt"><span class="ratio" role="math" aria-label="18분의 12"><span class="frac"><span>12</span><span>18</span></span></span>를 기약분수로 나타내세요.<a class="solink" href="solutions.html#U4N3">해설 보기</a><span class="line"></span></div></div><div id="U4N4" class="item"><div class="no">04</div><div class="txt"><span class="ratio" role="math" aria-label="35분의 15"><span class="frac"><span>15</span><span>35</span></span></span>를 기약분수로 나타내세요.<a class="solink" href="solutions.html#U4N4">해설 보기</a><span class="line"></span></div></div><div id="U4N5" class="item"><div class="no">05</div><div class="txt"><span class="ratio" role="math" aria-label="9분의 4"><span class="frac"><span>4</span><span>9</span></span></span>, <span class="ratio" role="math" aria-label="8분의 6"><span class="frac"><span>6</span><span>8</span></span></span>, <span class="ratio" role="math" aria-label="10분의 7"><span class="frac"><span>7</span><span>10</span></span></span> 중 기약분수를 모두 고르세요.<a class="solink" href="solutions.html#U4N5">해설 보기</a><span class="line"></span></div></div><div id="U4N6" class="item"><div class="no">06</div><div class="txt"><span class="ratio" role="math" aria-label="3분의 1"><span class="frac"><span>1</span><span>3</span></span></span>과 <span class="ratio" role="math" aria-label="5분의 3"><span class="frac"><span>3</span><span>5</span></span></span>을 분모가 15인 분수로 각각 바꾸세요.<a class="solink" href="solutions.html#U4N6">해설 보기</a><span class="line"></span></div></div><div id="U4N7" class="item"><div class="no">07</div><div class="txt"><span class="ratio" role="math" aria-label="6분의 5"><span class="frac"><span>5</span><span>6</span></span></span>와 <span class="ratio" role="math" aria-label="9분의 7"><span class="frac"><span>7</span><span>9</span></span></span> 중 더 큰 분수를 쓰세요.<a class="solink" href="solutions.html#U4N7">해설 보기</a><span class="line"></span></div></div><div id="U4N8" class="item"><div class="no">08</div><div class="txt">0.8을 기약분수로 나타내세요.<a class="solink" href="solutions.html#U4N8">해설 보기</a><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=4">개념 다시 읽기</a><a href="solutions.html?unit=4&type=basic">기초 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>10쪽</span></div></section><section class="sheet" id="L41" data-u="4" data-type="apply"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>4단원　약분과 통분<span class="level">응용</span></h2><p class="note">문제의 조건을 확인하고, 식과 답을 함께 쓰세요.</p><div class="items"><div id="U4N9" class="item"><div class="no">09</div><div class="txt"><span class="ratio" role="math" aria-label="8분의 3"><span class="frac"><span>3</span><span>8</span></span></span>과 <span class="ratio" role="math" aria-label="12분의 5"><span class="frac"><span>5</span><span>12</span></span></span>를 가장 작은 공통분모로 통분하고 더 큰 분수를 쓰세요.<a class="solink" href="solutions.html#U4N9">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U4N10" class="item"><div class="no">10</div><div class="txt"><span class="ratio" role="math" aria-label="4분의 3"><span class="frac"><span>3</span><span>4</span></span></span>, 0.7, <span class="ratio" role="math" aria-label="3분의 2"><span class="frac"><span>2</span><span>3</span></span></span>를 작은 수부터 나열하세요.<a class="solink" href="solutions.html#U4N10">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U4N11" class="item"><div class="no">11</div><div class="txt">약분하면 <span class="ratio" role="math" aria-label="5분의 3"><span class="frac"><span>3</span><span>5</span></span></span>이 되는 분수 중 분모가 20보다 크고 35보다 작은 분수를 모두 쓰세요.<a class="solink" href="solutions.html#U4N11">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U4N12" class="item"><div class="no">12</div><div class="txt">전체 길이가 같은 두 끈에서 각각 <span class="ratio" role="math" aria-label="10분의 7"><span class="frac"><span>7</span><span>10</span></span></span>과 0.68만큼을 사용했어요. 어느 끈이 더 많이 남았나요?<a class="solink" href="solutions.html#U4N12">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U4N13" class="item"><div class="no">13</div><div class="txt">분모가 18이고 <span class="ratio" role="math" aria-label="3분의 1"><span class="frac"><span>1</span><span>3</span></span></span>보다 크고 <span class="ratio" role="math" aria-label="2분의 1"><span class="frac"><span>1</span><span>2</span></span></span>보다 작은 분수를 모두 찾으세요.<a class="solink" href="solutions.html#U4N13">해설 보기</a><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=4">개념 다시 읽기</a><a href="solutions.html?unit=4&type=apply">응용 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>11쪽</span></div></section><section class="sheet" id="L42" data-u="4" data-type="essay"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>4단원　약분과 통분<span class="level">서술형</span></h2><p class="note">생각한 순서와 이유가 드러나게 식과 문장으로 설명하세요.</p><div class="items"><div id="U4N14" class="item"><div class="no">14</div><div class="txt">친구가 “<span class="ratio" role="math" aria-label="4분의 3"><span class="frac"><span>3</span><span>4</span></span></span>의 분자와 분모에 2씩 더하면 <span class="ratio" role="math" aria-label="6분의 5"><span class="frac"><span>5</span><span>6</span></span></span>가 되어서 크기가 같아.”라고 했어요. 통분하여 판단하고, <span class="ratio" role="math" aria-label="4분의 3"><span class="frac"><span>3</span><span>4</span></span></span>과 크기가 같은 분수를 하나 더 만드세요.<a class="solink" href="solutions.html#U4N14">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U4N15" class="item"><div class="no">15</div><div class="txt"><span class="ratio" role="math" aria-label="8분의 5"><span class="frac"><span>5</span><span>8</span></span></span>와 <span class="ratio" role="math" aria-label="12분의 7"><span class="frac"><span>7</span><span>12</span></span></span>을 통분할 때 공통분모로 24와 48을 모두 쓸 수 있을까요? 두 경우를 직접 구하고 어떤 점이 편한지 설명하세요.<a class="solink" href="solutions.html#U4N15">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U4N16" class="item"><div class="no">16</div><div class="txt">크기가 다른 두 피자가 있어요. 큰 피자의 <span class="ratio" role="math" aria-label="2분의 1"><span class="frac"><span>1</span><span>2</span></span></span>과 작은 피자의 <span class="ratio" role="math" aria-label="3분의 2"><span class="frac"><span>2</span><span>3</span></span></span> 중 실제로 먹는 양이 어느 쪽이 더 많을지 분수만으로 정할 수 있나요? 같은 크기의 조각을 이용해 설명하세요.<a class="solink" href="solutions.html#U4N16">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=4">개념 다시 읽기</a><a href="solutions.html?unit=4&type=essay">서술형 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>12쪽</span></div></section><section class="sheet" id="L50" data-u="5" data-type="basic"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>5단원　분수의 덧셈과 뺄셈<span class="level">기초</span></h2><p class="note">계산 결과는 기약분수나 자연수로 쓰고, 1보다 큰 가분수는 대분수로 바꾸세요.</p><div class="items"><div id="U5N1" class="item"><div class="no">01</div><div class="txt"><span class="ratio" role="math" aria-label="3분의 1"><span class="frac"><span>1</span><span>3</span></span></span> + <span class="ratio" role="math" aria-label="6분의 1"><span class="frac"><span>1</span><span>6</span></span></span>을 계산하세요.<a class="solink" href="solutions.html#U5N1">해설 보기</a><span class="line"></span></div></div><div id="U5N2" class="item"><div class="no">02</div><div class="txt"><span class="ratio" role="math" aria-label="4분의 1"><span class="frac"><span>1</span><span>4</span></span></span> + <span class="ratio" role="math" aria-label="5분의 2"><span class="frac"><span>2</span><span>5</span></span></span>를 계산하세요.<a class="solink" href="solutions.html#U5N2">해설 보기</a><span class="line"></span></div></div><div id="U5N3" class="item"><div class="no">03</div><div class="txt"><span class="ratio" role="math" aria-label="6분의 5"><span class="frac"><span>5</span><span>6</span></span></span> + <span class="ratio" role="math" aria-label="12분의 7"><span class="frac"><span>7</span><span>12</span></span></span>을 계산하세요.<a class="solink" href="solutions.html#U5N3">해설 보기</a><span class="line"></span></div></div><div id="U5N4" class="item"><div class="no">04</div><div class="txt"><span class="ratio" role="math" aria-label="8분의 7"><span class="frac"><span>7</span><span>8</span></span></span> − <span class="ratio" role="math" aria-label="3분의 1"><span class="frac"><span>1</span><span>3</span></span></span>을 계산하세요.<a class="solink" href="solutions.html#U5N4">해설 보기</a><span class="line"></span></div></div><div id="U5N5" class="item"><div class="no">05</div><div class="txt"><span class="ratio" role="math" aria-label="6분의 5"><span class="frac"><span>5</span><span>6</span></span></span> − <span class="ratio" role="math" aria-label="2분의 1"><span class="frac"><span>1</span><span>2</span></span></span>을 계산하세요.<a class="solink" href="solutions.html#U5N5">해설 보기</a><span class="line"></span></div></div><div id="U5N6" class="item"><div class="no">06</div><div class="txt"><span class="ratio" role="math" aria-label="2과 4분의 1">2<span class="frac"><span>1</span><span>4</span></span></span> + <span class="ratio" role="math" aria-label="1과 2분의 1">1<span class="frac"><span>1</span><span>2</span></span></span>을 계산하세요.<a class="solink" href="solutions.html#U5N6">해설 보기</a><span class="line"></span></div></div><div id="U5N7" class="item"><div class="no">07</div><div class="txt"><span class="ratio" role="math" aria-label="4과 10분의 7">4<span class="frac"><span>7</span><span>10</span></span></span> − <span class="ratio" role="math" aria-label="2과 5분의 1">2<span class="frac"><span>1</span><span>5</span></span></span>을 계산하세요.<a class="solink" href="solutions.html#U5N7">해설 보기</a><span class="line"></span></div></div><div id="U5N8" class="item"><div class="no">08</div><div class="txt">3 − <span class="ratio" role="math" aria-label="1과 8분의 3">1<span class="frac"><span>3</span><span>8</span></span></span>을 계산하세요.<a class="solink" href="solutions.html#U5N8">해설 보기</a><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=5">개념 다시 읽기</a><a href="solutions.html?unit=5&type=basic">기초 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>13쪽</span></div></section><section class="sheet" id="L51" data-u="5" data-type="apply"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>5단원　분수의 덧셈과 뺄셈<span class="level">응용</span></h2><p class="note">문제의 조건을 확인하고, 식과 답을 함께 쓰세요.</p><div class="items"><div id="U5N9" class="item"><div class="no">09</div><div class="txt">리본 <span class="ratio" role="math" aria-label="2과 3분의 2">2<span class="frac"><span>2</span><span>3</span></span></span>&nbsp;m와 <span class="ratio" role="math" aria-label="1과 6분의 5">1<span class="frac"><span>5</span><span>6</span></span></span>&nbsp;m를 겹치지 않게 이었어요. 모두 몇 m인가요?<a class="solink" href="solutions.html#U5N9">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U5N10" class="item"><div class="no">10</div><div class="txt"><span class="ratio" role="math" aria-label="4과 5분의 1">4<span class="frac"><span>1</span><span>5</span></span></span>&nbsp;L의 물에서 <span class="ratio" role="math" aria-label="2과 4분의 3">2<span class="frac"><span>3</span><span>4</span></span></span>&nbsp;L를 사용했어요. 남은 물은 몇 L인가요?<a class="solink" href="solutions.html#U5N10">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U5N11" class="item"><div class="no">11</div><div class="txt">□ + <span class="ratio" role="math" aria-label="12분의 5"><span class="frac"><span>5</span><span>12</span></span></span> = <span class="ratio" role="math" aria-label="1과 6분의 1">1<span class="frac"><span>1</span><span>6</span></span></span>이에요. □에 들어갈 수를 구하세요.<a class="solink" href="solutions.html#U5N11">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U5N12" class="item"><div class="no">12</div><div class="txt">같은 산책로에서 하늘이는 <span class="ratio" role="math" aria-label="10분의 7"><span class="frac"><span>7</span><span>10</span></span></span>&nbsp;km, 지우는 <span class="ratio" role="math" aria-label="3분의 2"><span class="frac"><span>2</span><span>3</span></span></span>&nbsp;km 걸었어요. 누가 몇 km 더 걸었나요?<a class="solink" href="solutions.html#U5N12">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U5N13" class="item"><div class="no">13</div><div class="txt">우유 2&nbsp;L 중 아침에 <span class="ratio" role="math" aria-label="5분의 3"><span class="frac"><span>3</span><span>5</span></span></span>&nbsp;L, 저녁에 <span class="ratio" role="math" aria-label="4분의 3"><span class="frac"><span>3</span><span>4</span></span></span>&nbsp;L를 마셨어요. 남은 양은 몇 L인가요?<a class="solink" href="solutions.html#U5N13">해설 보기</a><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=5">개념 다시 읽기</a><a href="solutions.html?unit=5&type=apply">응용 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>14쪽</span></div></section><section class="sheet" id="L52" data-u="5" data-type="essay"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>5단원　분수의 덧셈과 뺄셈<span class="level">서술형</span></h2><p class="note">생각한 순서와 이유가 드러나게 식과 문장으로 설명하세요.</p><div class="items"><div id="U5N14" class="item"><div class="no">14</div><div class="txt">친구가 <span class="ratio" role="math" aria-label="3분의 1"><span class="frac"><span>1</span><span>3</span></span></span> + <span class="ratio" role="math" aria-label="4분의 1"><span class="frac"><span>1</span><span>4</span></span></span> = <span class="ratio" role="math" aria-label="7분의 2"><span class="frac"><span>2</span><span>7</span></span></span>이라고 계산했어요. 조각의 크기를 이용해 왜 틀렸는지 설명하고 바르게 계산하세요.<a class="solink" href="solutions.html#U5N14">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U5N15" class="item"><div class="no">15</div><div class="txt"><span class="ratio" role="math" aria-label="2과 6분의 1">2<span class="frac"><span>1</span><span>6</span></span></span> − <span class="ratio" role="math" aria-label="1과 4분의 3">1<span class="frac"><span>3</span><span>4</span></span></span>을 계산할 때 자연수 1을 어떻게 바꾸는지 쓰고, 더해서 답을 확인하세요.<a class="solink" href="solutions.html#U5N15">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U5N16" class="item"><div class="no">16</div><div class="txt">빵 한 판의 <span class="ratio" role="math" aria-label="5분의 2"><span class="frac"><span>2</span><span>5</span></span></span>를 아침에 먹고, 같은 한 판의 <span class="ratio" role="math" aria-label="3분의 1"><span class="frac"><span>1</span><span>3</span></span></span>을 간식으로 먹었어요. 남은 양을 두 가지 방법으로 구하고 왜 같은지 말해 보세요.<a class="solink" href="solutions.html#U5N16">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=5">개념 다시 읽기</a><a href="solutions.html?unit=5&type=essay">서술형 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>15쪽</span></div></section><section class="sheet" id="L60" data-u="6" data-type="basic"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>6단원　다각형의 둘레와 넓이<span class="level">기초</span></h2><p class="note">답을 구하고, 계산이 필요한 곳에는 식도 써 보세요.</p><div class="items"><div id="U6N1" class="item"><div class="no">01</div><div class="txt">한 변이 9&nbsp;cm인 정오각형의 둘레는 몇 cm인가요?<a class="solink" href="solutions.html#U6N1">해설 보기</a><span class="line"></span></div></div><div id="U6N2" class="item"><div class="no">02</div><div class="txt">가로 11&nbsp;m, 세로 4&nbsp;m인 직사각형의 둘레를 구하세요.<a class="solink" href="solutions.html#U6N2">해설 보기</a><span class="line"></span></div></div><div id="U6N3" class="item"><div class="no">03</div><div class="txt">한 변이 8&nbsp;cm인 정사각형의 넓이를 구하세요.<a class="solink" href="solutions.html#U6N3">해설 보기</a><span class="line"></span></div></div><div id="U6N4" class="item"><div class="no">04</div><div class="txt">3&nbsp;m²는 몇 cm²인가요? 2&nbsp;km²는 몇 m²인가요?<a class="solink" href="solutions.html#U6N4">해설 보기</a><span class="line"></span></div></div><div id="U6N5" class="item"><div class="no">05</div><div class="txt">밑변이 12&nbsp;cm, 높이가 5&nbsp;cm인 평행사변형의 넓이를 구하세요.<a class="solink" href="solutions.html#U6N5">해설 보기</a><span class="line"></span></div></div><div id="U6N6" class="item"><div class="no">06</div><div class="txt">밑변이 14&nbsp;cm, 높이가 9&nbsp;cm인 삼각형의 넓이를 구하세요.<a class="solink" href="solutions.html#U6N6">해설 보기</a><span class="line"></span></div></div><div id="U6N7" class="item"><div class="no">07</div><div class="txt">윗변 6&nbsp;cm, 아랫변 10&nbsp;cm, 높이 5&nbsp;cm인 사다리꼴의 넓이를 구하세요.<a class="solink" href="solutions.html#U6N7">해설 보기</a><span class="line"></span></div></div><div id="U6N8" class="item"><div class="no">08</div><div class="txt">두 대각선의 길이가 9&nbsp;cm, 14&nbsp;cm인 마름모의 넓이를 구하세요.<a class="solink" href="solutions.html#U6N8">해설 보기</a><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=6">개념 다시 읽기</a><a href="solutions.html?unit=6&type=basic">기초 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>16쪽</span></div></section><section class="sheet" id="L61" data-u="6" data-type="apply"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>6단원　다각형의 둘레와 넓이<span class="level">응용</span></h2><p class="note">문제의 조건을 확인하고, 식과 답을 함께 쓰세요.</p><div class="items"><div id="U6N9" class="item"><div class="no">09</div><div class="txt">가로가 13&nbsp;m이고 둘레가 42&nbsp;m인 직사각형 텃밭의 넓이를 구하세요.<a class="solink" href="solutions.html#U6N9">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U6N10" class="item"><div class="no">10</div><div class="txt">가로 3&nbsp;m, 세로 80&nbsp;cm인 직사각형 벽면을 한 변이 20&nbsp;cm인 정사각형 타일로 빈틈없이 덮어요. 필요한 타일 수를 구하세요.<a class="solink" href="solutions.html#U6N10">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U6N11" class="item"><div class="no">11</div><div class="txt">삼각형과 평행사변형의 넓이가 각각 48&nbsp;cm²이고 밑변도 각각 12&nbsp;cm예요. 두 도형의 높이를 각각 구하세요.<a class="solink" href="solutions.html#U6N11">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U6N12" class="item"><div class="no">12</div><div class="txt">사다리꼴의 넓이가 72&nbsp;cm²이고 높이는 8&nbsp;cm, 윗변은 7&nbsp;cm예요. 아랫변의 길이를 구하세요.<a class="solink" href="solutions.html#U6N12">해설 보기</a><span class="line"></span><span class="line"></span></div></div><div id="U6N13" class="item"><div class="no">13</div><div class="txt">대각선의 길이가 10&nbsp;cm와 16&nbsp;cm인 마름모 모양 종이에서 넓이가 6&nbsp;cm²인 구멍 3개를 겹치지 않게 오렸어요. 남은 넓이는 얼마인가요?<a class="solink" href="solutions.html#U6N13">해설 보기</a><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=6">개념 다시 읽기</a><a href="solutions.html?unit=6&type=apply">응용 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>17쪽</span></div></section><section class="sheet" id="L62" data-u="6" data-type="essay"><div class="hd"><span>5학년 1학기 수학　연습 문제</span><small>이름　________________</small></div><h2>6단원　다각형의 둘레와 넓이<span class="level">서술형</span></h2><p class="note">생각한 순서와 이유가 드러나게 식과 문장으로 설명하세요.</p><div class="items"><div id="U6N14" class="item"><div class="no">14</div><div class="txt">가로 7&nbsp;cm, 세로 3&nbsp;cm인 직사각형과 한 변이 5&nbsp;cm인 정사각형을 비교하세요. 둘레가 같으면 넓이도 같은지 계산해서 설명하세요.<a class="solink" href="solutions.html#U6N14">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U6N15" class="item"><div class="no">15</div><div class="txt">오른쪽으로 기울어진 평행사변형의 밑변이 10&nbsp;cm, 옆변이 5&nbsp;cm, 밑변에 수직인 높이가 4&nbsp;cm예요. 친구는 넓이가 50&nbsp;cm²라고 했어요. 잘라 옮기는 방법을 이용해 설명하고 바른 넓이를 구하세요.<a class="solink" href="solutions.html#U6N15">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div><div id="U6N16" class="item"><div class="no">16</div><div class="txt">가로 12&nbsp;m, 세로 8&nbsp;m인 직사각형 마당의 오른쪽 위 모서리에서 가로 4&nbsp;m, 세로 3&nbsp;m인 직사각형을 잘라 냈어요. 남은 ㄴ자 모양의 넓이를 빼는 방법과 둘로 나누어 더하는 방법으로 구하세요.<a class="solink" href="solutions.html#U6N16">해설 보기</a><span class="line"></span><span class="line"></span><span class="line"></span><span class="line"></span></div></div></div><div class="switch"><a href="concept.html?unit=6">개념 다시 읽기</a><a href="solutions.html?unit=6&type=essay">서술형 정답과 해설 열기</a></div><div class="foot"><span>초등 수학 5학년 1학기　연습 문제집</span><span>18쪽</span></div></section></main>
+    <script>(()=> {
+const u=document.querySelector('#unit'),t=document.querySelector('#type');
+if (!u) return;
+const blocks=[...document.querySelectorAll('.sheet')];
+function match(){
+  const visible=blocks.filter(p=>{
+    p.hidden=(u.value!='all'&&p.dataset.u!=u.value)||(t.value!='all'&&t.value!=p.dataset.type);
+    p.classList.remove('last');return !p.hidden
+  });
+  if (visible.length) visible[visible.length-1].classList.add('last');
+  document.querySelector('output').textContent=visible.length+'쪽 선택';
+}
+function anchor(){
+  const found=document.getElementById(location.hash.slice(1));
+  if (!found)return;
+  const b=found.closest('.sheet');
+  if(b&&b.hidden){if(u.value!='all'&&u.value!=b.dataset.u)u.value='all';t.value='all';match()}
+  requestAnimationFrame(()=>found.scrollIntoView());
+}
+function loadState(){
+ const s=new URLSearchParams(location.search);
+ for (const el of [u,t]){el.value=s.get(el.id)||'all';if(!el.value)el.value='all'}
+ match();anchor();
+}
+for(const f of [u,t])f.addEventListener('change',()=>{
+ match();window.scrollTo(0,0);
+ try{history.replaceState(null,'',location.pathname+'?unit='+u.value+'&type='+t.value)}catch{}
+});
+window.addEventListener('hashchange',anchor);
+document.addEventListener('click',e=>{const l=e.target.closest('a');if(l&&l.hash&&l.getAttribute('href').startsWith('#')&&l.hash===location.hash)anchor()});
+document.querySelector('#print').addEventListener('click',()=>window.print());
+const head=document.querySelector('header');
+new ResizeObserver(()=>document.documentElement.style.setProperty('--nav-height',(head.offsetHeight+16)+'px')).observe(head);
+const storeKey='grade5-last-v1';
+let writing=false;
+function remember(){
+ if(writing)return;writing=true;
+ requestAnimationFrame(()=>{
+  writing=false;
+  const current=blocks.find(p=>!p.hidden&&p.getBoundingClientRect().bottom>head.offsetHeight+25);
+  if(!current||!current.dataset.u||current.dataset.u==='0')return;
+  const path=location.pathname.split('/').pop()+'?unit='+current.dataset.u+'#'+current.id;
+  try{localStorage.setItem(storeKey,JSON.stringify([path,document.body.dataset.term+'학기 '+current.dataset.u+'단원 · '+current.querySelector('h2').innerText.replace(/\s+/g,' ')]))}catch{}
+ })
+}
+window.addEventListener('scroll',remember,{passive:true});
+window.addEventListener('pageshow',remember);
+;loadState();
+})();
+</script></body></html>
