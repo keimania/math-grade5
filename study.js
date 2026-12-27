@@ -110,6 +110,10 @@
     return {n:BigInt(s.replace('.','')), d:10n**BigInt(digits), form:s};
   }
   function check(field, answer) {
+    if(field.text){
+      const word=v=>v.normalize('NFC').replace(/\s+/gu,'');
+      return {ok:field.answers.some(a=>word(a)===word(answer))};
+    }
     if (field.choices) return {ok:answer===field.answers[0]};
     let raw = tidy(answer);
     const multiple = field.answers.length>1;
@@ -155,8 +159,8 @@
       control.spellcheck=false;
       const many=f.answers.length>1;
       const fraction=f.answers.some(v=>v.includes('/'));
-      control.inputMode='decimal';
-      control.placeholder=many ? (f.mode==='>'?'순서대로 쉼표로 구분':'쉼표로 구분') :
+      control.inputMode=f.text?'text':'decimal';
+      control.placeholder=f.text?'낱말 입력':many ? (f.mode==='>'?'순서대로 쉼표로 구분':'쉼표로 구분') :
         f.answers[0].includes('~')?'자연수 분자/분모':fraction?'분자/분모':'숫자 입력';
       if(many)label.classList.add('wide');
     }
@@ -167,7 +171,7 @@
     // Put the symbols missing from a tablet's numeric keyboard beside the field.
     const wrap=element('div','fieldWrap');
     wrap.append(label);
-    if (!f.choices && (f.answers.length>1 || f.answers.some(v=>v.includes('/')))) {
+    if (!f.choices && !f.text && (f.answers.length>1 || f.answers.some(v=>v.includes('/')))) {
       const keys=element('div','inputKeys');
       const insert=(text,title)=>{
         const b=button(title);
@@ -193,12 +197,13 @@
     box.className='gradeFeedback '+type;
     box.textContent=msg;
   }
+  const tag=q=>({k:'국어',s:'사회',c:'과학'}[q.subject]||'수학')+' '+q.t+'학기 '+(q.u==7?'독서':q.u==8?'매체':q.u+'단원');
   function attach(host,id) {
     const item=data[id], r=records[id] || {};
     const form=element('form','answerForm screen');
     form.dataset.question=id;
     form.autocomplete='off';
-    form.setAttribute('aria-label',item.u+'단원 '+item.label+' 답안');
+    form.setAttribute('aria-label',tag(item)+' '+item.label+' 답안');
     const row=element('div','answerRow'), fields=item.f.map(fieldInput);
     const inputs=fields.map(e=>e.control);
     const feedback=element('div','gradeFeedback');
@@ -221,7 +226,7 @@
     let reasoning;
     if(item.rubric) {
       reasoning=element('textarea','reasoning');
-      reasoning.placeholder='식과 이유를 내 말로 적어 보세요.';
+      reasoning.placeholder=item.subject?'자료에서 찾은 근거와 내 생각을 적어 보세요.':'식과 이유를 내 말로 적어 보세요.';
       reasoning.setAttribute('aria-label','내 풀이');
       reasoning.maxLength=1000;
       form.append(element('p','essayNote','핵심 답은 자동 채점해요. 설명은 예시 풀이와 비교해요.'),reasoning);
@@ -337,7 +342,7 @@
         const top=article.getBoundingClientRect().top;
         const banner=element('div','resolved screen');
         banner.role='status';
-        banner.append(element('span','',item.u+'단원 '+item.label+(ok?' 정답! 해결한 문제로 옮겼어요.':'다시 풀기에 담았어요.')));
+        banner.append(element('span','',tag(item)+' '+item.label+(ok?' 정답! 해결한 문제로 옮겼어요.':'다시 풀기에 담았어요.')));
         const back=element('a','','풀이 확인');back.href=item.solution;banner.append(back);
         if(item.rubric)banner.append(element('p','',answer.textContent));
         article.replaceWith(banner);
@@ -348,6 +353,25 @@
     }
     form.addEventListener('submit',e=>{e.preventDefault();submit();});
     host.append(form);
+if(item.subject && fields.length===1 && item.f[0].choices){
+      const zone=(item.level==='starter'&&!notes)?host.previousElementSibling:host;
+      const choices=Array.from(zone.querySelectorAll('.picks>span'));
+      const control=inputs[0];
+      const sync=()=>choices.forEach(el=>el.setAttribute('aria-pressed',String(el.firstElementChild.textContent===control.value)));
+      for(const el of choices){
+        el.role='button';el.tabIndex=0;
+        el.addEventListener('click',()=>{
+          control.value=el.firstElementChild.textContent;
+          control.dispatchEvent(new Event('input',{bubbles:true}));
+          control.dispatchEvent(new Event('change',{bubbles:true}));
+        });
+        el.addEventListener('keydown',ev=>{if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();el.click()}});
+      }
+      control.addEventListener('input',sync);
+      control.addEventListener('change',sync);
+      retry.addEventListener('click',sync);
+      sync();
+    }
     all.set(id,{host,inputs,submit});
   }
   function updatePrint() {
@@ -363,6 +387,7 @@
     const cards=Object.entries(records).filter(([id,r])=>{
       const q=data[id];
       return q && r.miss && r.state===(currentTab==='todo'?'wrong':'correct') &&
+        (!$('#ns')?.value||(q.subject||'m')===$('#ns').value) &&
         (!$('#nt').value||q.t===$('#nt').selectedIndex) &&
         (!$('#nu').value||q.u===$('#nu').selectedIndex) &&
         (!$('#nk').value||q.level===$('#nk').value);
@@ -370,7 +395,7 @@
     for (const [id,r] of cards) {
       const q=data[id], card=element('article','reviewCard');
       const caption=element('div','caption');
-      caption.append(element('h2','',q.t+'학기　'+q.u+'단원　'+q.label));
+      caption.append(element('h2','',tag(q)+'　'+q.label));
       const src=element('a','screen','교재에서 열기 ↗');src.href=q.source;
       caption.append(src);
       const question=element('div','prompt');question.innerHTML=q.q;
@@ -397,6 +422,11 @@
     counts();
     updatePrint();
   }
+  $$('.thought').forEach(el=>{
+    const key='activity:'+profile+':'+document.body.dataset.subject+term+':'+el.closest('.sheet').id;
+    el.value=read(key)||'';
+    el.addEventListener('input',()=>put(key,el.value));
+  });
   if (notes) {
     $$('.noteTabs button').forEach(b=>b.addEventListener('click',()=>{currentTab=b.dataset.view;viewNotes();}));
     $$('.filters select').forEach(el=>el.addEventListener('change',viewNotes));
